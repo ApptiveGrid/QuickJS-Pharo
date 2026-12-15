@@ -22,6 +22,7 @@ jobs:
   linux:
     name: Debian 12, ${{ matrix.variant }}, Pharo ${{ matrix.pharo }}
     runs-on: ubuntu-latest
+    continue-on-error: ${{ matrix.allow-failure == true }}
     # setarch -R in the ASan step needs the personality call that Docker's
     # default seccomp profile refuses
     container:
@@ -31,7 +32,10 @@ jobs:
       fail-fast: false
       matrix:
         variant: [ng, bellard]
-        pharo: ['120', '130']
+        pharo: ['150', '140', '130', '120']
+        include:
+          - pharo: '150'
+            allow-failure: true
     steps:
       - name: Install build tools
         run: |
